@@ -24,6 +24,7 @@
 #include "button.h"
 #include "fsm_automatic.h"
 #include "display7SEG.h"
+#include "fsm_config.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -105,20 +106,18 @@ int main(void)
     value1 = 10;
   while (1)
   {
-//	  updateClockBuffer();
-//	  fsm_automatic_run();
-//	  if (isTimerExpired(1) == 1) {
-//		  setTimer(1, 100);
-//		  update7SEG(index_led);
-//		  ++index_led;
-//		  if (index_led > 3) {
-//			  index_led = 0;
-//		  }
-//	  }
+	  updateClockBuffer();
+	  fsm_automatic_run();
+	  fsm_config_run();
 	  if (isTimerExpired(1) == 1) {
-	  		  setTimer(1, 1000);
-	  		  HAL_GPIO_TogglePin(GPIOA, RED_Pin);
+		  setTimer(1, 100);
+		  update7SEG(index_led);
+		  ++index_led;
+		  if (index_led > 3) {
+			  index_led = 0;
+		  }
 	  }
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */

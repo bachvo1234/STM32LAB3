@@ -8,6 +8,7 @@ C_SRCS += \
 ../Core/Src/button.c \
 ../Core/Src/display7seg.c \
 ../Core/Src/fsm_automatic.c \
+../Core/Src/fsm_config.c \
 ../Core/Src/global.c \
 ../Core/Src/main.c \
 ../Core/Src/software_timer.c \
@@ -21,6 +22,7 @@ OBJS += \
 ./Core/Src/button.o \
 ./Core/Src/display7seg.o \
 ./Core/Src/fsm_automatic.o \
+./Core/Src/fsm_config.o \
 ./Core/Src/global.o \
 ./Core/Src/main.o \
 ./Core/Src/software_timer.o \
@@ -34,6 +36,7 @@ C_DEPS += \
 ./Core/Src/button.d \
 ./Core/Src/display7seg.d \
 ./Core/Src/fsm_automatic.d \
+./Core/Src/fsm_config.d \
 ./Core/Src/global.d \
 ./Core/Src/main.d \
 ./Core/Src/software_timer.d \

@@ -17,19 +17,13 @@ int isButtonPressed(int index){
 	return 0;
 }
 
-int isButtonLongPressed(int index){
-	if(button_long_pressed[index] == 1){
-		button_long_pressed[index] = 0;
-		return 1;
-	}
-	return 0;
-}
-
-void subKeyProcess(){
-	//TODO
-//	button1_flag = 1;
-}
-
+//int isButtonLongPressed(int index){
+//	if(button_long_pressed[index] == 1){
+//		button_long_pressed[index] = 0;
+//		return 1;
+//	}
+//	return 0;
+//}
 void getKeyInput(){
 	for (int i = 0; i < NUM_BUTTON; ++i) {
 		KeyReg0[i] = KeyReg1[i];
