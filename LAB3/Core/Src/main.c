@@ -25,6 +25,7 @@
 #include "fsm_automatic.h"
 #include "display7SEG.h"
 #include "fsm_config.h"
+#include "scheduler.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
@@ -62,6 +63,14 @@ static void MX_TIM2_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+void task1(void) {
+	update7SEG(index_led);
+	++index_led;
+	if (index_led > 1) {
+		index_led = 0;
+	}
+}
+
 
 /* USER CODE END 0 */
 
@@ -100,23 +109,17 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  setTimer(1, 10);
-    status = INIT;
-    value = 10;
-    value1 = 10;
+  SCH_Add_Task(timerRun, 0, 10);
+  SCH_Add_Task(getKeyInput, 0, 10);
+
+  status = INIT;
+  SCH_Add_Task(updateClockBuffer, 0, 10);
+  SCH_Add_Task(fsm_automatic_run, 0, 10);
+  SCH_Add_Task(fsm_config_run, 0, 10);
+  SCH_Add_Task(task1, 0, 100);
   while (1)
   {
-	  updateClockBuffer();
-	  fsm_automatic_run();
-	  fsm_config_run();
-	  if (isTimerExpired(1) == 1) {
-		  setTimer(1, 100);
-		  update7SEG(index_led);
-		  ++index_led;
-		  if (index_led > 3) {
-			  index_led = 0;
-		  }
-	  }
+	  SCH_Dispatch_Tasks();
 
     /* USER CODE END WHILE */
 
@@ -264,8 +267,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN 4 */
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
-	timerRun();
-	getKeyInput();
+	SCH_Update();
 }
 
 /* USER CODE END 4 */
